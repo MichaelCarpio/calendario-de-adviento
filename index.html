@@ -175,6 +175,18 @@ h1 em{font-style:italic;font-weight:500;color:var(--rosa)}
 .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:6px 0 14px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+/* preguntas */
+.tarjeta{position:relative;margin:6px 0 14px;padding:26px 20px 22px;border-radius:16px;background:linear-gradient(160deg,#1F2350,#3A2A5C);color:var(--luna);text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 22px rgba(42,26,36,.18)}
+.tarjeta .cuenta{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--oro);margin-bottom:12px}
+.tarjeta .texto-preg{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.2}
+.tarjeta.cambia{animation:cambia .35s ease}
+@keyframes cambia{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.botones{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.botones .op{padding:11px 18px}
+.botones .op.prim{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.fin-preg{display:none;text-align:center;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--rojo);line-height:1.25;margin:4px 0 6px}
+.fin-preg.on{display:block}
+
 /* chispas */
 .chispa{position:fixed;z-index:40;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:chispa .8s ease-out forwards}
 @keyframes chispa{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
@@ -231,9 +243,9 @@ var PUERTAS = {
     cierre:["Sin prisa y sin presión. Contéstame cuando quieras y como quieras... y pase lo que pase, abre las otras puertas, que son tuyas 😌"],
     firma:"— Micha"},
   2:{tipo:"recuerdo",icono:"🎮",titulo:"Donde empezó todo",dibujo:"🎮",pie:"Una partida cualquiera",texto:"Hace unos meses apareciste en una partida de Free Fire. Nadie me avisó que de esa partida iba a salir una de las personas más importantes de mi año 😌 Gracias por aparecer."},
-  3:{tipo:"audio",icono:"☀️",titulo:"Buenos días, dormilona",audio:"audios/puerta03.mp3",respaldo:"Buenos días, dormilona... ah no, perdón: madrugadora, que tú a las 6 ya andas despierta 😅 Que tengas un día bonito, señorita."},
+  3:{tipo:"nota",icono:"☀️",titulo:"Buenos días, dormilona",parrafos:["Buenos días, dormilona... ah no, perdón: madrugadora, que tú a las 6 ya andas despierta 😅","Que tengas un día bonito, señorita. Y si se pone feo, acuérdate que aquí ando pa’ hacerte reír."],firma:"— Micha"},
   4:{tipo:"vale",icono:"🎟️",titulo:"Un vale para ti",que:"Una partida donde tú eliges todo",letra:"El modo, el mapa y hasta mi skin 🎮 Válido cualquier día, sin quejas de mi parte."},
-  5:{tipo:"recuerdo",icono:"💛",titulo:"El corazón",dibujo:"💛",pie:"En plena partida",texto:"¿Te acuerdas cuando me lanzaste un corazón en plena partida, enfrente de otro? Yo pensando que me ibas a pedir un arma 😂 No sabes cómo me dejaste."},
+  5:{tipo:"recuerdo",icono:"💛",titulo:"El corazón",dibujo:"💛",pie:"En plena partida",texto:"¿Te acuerdas del corazón que me lanzaste en plena partida? Yo pensando que me ibas a pedir un arma 😂 No sabes cómo me dejaste."},
   6:{tipo:"vale",icono:"🎟️",titulo:"Otro vale",que:"Un regaño permitido",letra:"Úsalo la próxima vez que me veas conectado a las 2 de la mañana 😅"},
   7:{tipo:"quiz",icono:"🧠",titulo:"¿Cuánto conoces a Micha?",intro:"Cuatro preguntas. Sin buscar en mis estados, eh 👀",preguntas:[
     {q:"¿De qué signo soy?",ops:["Leo","Cáncer","Escorpio"],ok:1,si:"¡Eso! Sí soy 😅",no:"Nop... soy Cáncer 🦀"},
@@ -244,7 +256,14 @@ var PUERTAS = {
     cierre:"Mándame captura de tu resultado 😏"},
   8:{tipo:"mision",icono:"🕵️",titulo:"Misión del agente",codigo:"EXPEDIENTE 008",texto:"Agente Adi: su misión de hoy es mandarle a Micha el sticker más feo que tenga en su colección.\n\nPlazo: hoy.\nReporte: por WhatsApp 🫡"},
   9:{tipo:"vale",icono:"🎟️",titulo:"Vale de desvelo",que:"Desvelarme contigo sin quejarme",letra:"Aunque al día siguiente me levante a las 5 😴"},
-  10:{tipo:"audio",icono:"📱",titulo:"La tablet",audio:"audios/puerta10.mp3",respaldo:"Cuando se te murió el cel y sacaste la tablet para no dejarnos solos... y al final el que no aguantó fui yo 😂 Eres una grande, señorita."},
+  10:{tipo:"preguntas",icono:"💬",titulo:"Para conocernos más",intro:"Hoy quiero saber más de ti. Seis preguntas, una por una:",preguntas:[
+    "¿Cuál es tu comida favorita de todas?",
+    "¿Qué canción no puedes dejar de escuchar últimamente?",
+    "¿Qué es lo que más te hace reír?",
+    "¿A qué lugar del mundo te gustaría ir algún día?",
+    "¿Cuál es tu recuerdo favorito de cuando eras niña?",
+    "¿Qué es lo que más te gusta de la Navidad?"],
+    cierre:"Contéstamelas por WhatsApp... y yo te contesto las mismas 😌"},
   11:{tipo:"lista",icono:"✨",titulo:"Cosas que me gustan de ti",subtitulo:"Parte 2 (la parte 1 estaba en la otra página 😏)",items:[
     "Que me esperas aunque me tarde",
     "Tu “jajajjajaja” todo chueco",
@@ -253,16 +272,16 @@ var PUERTAS = {
     "Tus stickers de niños chiquitos",
     "Que me digas “señor Micha”"]},
   12:{tipo:"recuerdo",icono:"🌮",titulo:"Clases de mexicano",dibujo:"🌮",pie:"Maestra Adi",texto:"Todavía no sé qué es “pariendo chayotes”, pero gracias por la clase, maestra 😂 Te debo la de guanaco: aquí no decimos “güey”, decimos “maje” 😎"},
-  13:{tipo:"audio",icono:"🎧",titulo:"Un audio para ti",audio:"audios/puerta13.mp3",respaldo:"Si estás leyendo esto en vez de escuchar mi voz, es que me dio pena grabarlo 🙈 Pero te lo digo igual: gracias por estar, en las partidas buenas y en las malas."},
+  13:{tipo:"nota",icono:"💭",titulo:"Algo que no te he dicho",parrafos:["No soy bueno pa’ estas cosas, pero te lo digo igual:","Gracias por cada partida, por esperarme cuando me tardo y por tus stickers de niños chiquitos. Gracias por estar, en las partidas buenas y en las malas.","Me alegras los días, señorita 😌"],firma:"— Micha"},
   14:{tipo:"eleccion",icono:"⚖️",titulo:"Esto o aquello",intro:"Escoge rápido, sin pensarlo mucho:",pares:[
     ["Tacos","Pupusas"],["Free Fire","Dormir"],["Playa","Montaña"],["Audio","Mensaje"],["Desvelarte","Madrugar"],["Pizza","Sushi"]],
     cierre:"Mándame captura de lo que escogiste y yo te mando lo mío 😌"},
   15:{tipo:"vale",icono:"🎟️",titulo:"Vale de revancha",que:"Una revancha",letra:"De aquella partida en la que me pusieron nervioso. Y si me los echo, el abrazo que me prometiste sigue en pie 😏"},
-  16:{tipo:"cancion",icono:"🎶",titulo:"Una canción",video:"7xIjEmYMZNU",texto:"La que sonaba en la primera página. Cada vez que la oigo, me acuerdo de ti 🎶"},
-  17:{tipo:"recuerdo",icono:"🫡",titulo:"Reporte recibido",dibujo:"🫡",pie:"Agente Adi",texto:"Me avisas cuando llegas, cuando te vas a bañar y hasta cuando se te acaba la pila (con foto y todo 😂). Reporte recibido, agente: yo, tranquilo de saber que estás bien."},
+  16:{tipo:"cancion",icono:"🎶",titulo:"Una canción",video:"LeEzNe3TZd4",texto:"Esta me hace pensar en ti. Escúchala completa y con calma, ¿va? 🎶"},
+  17:{tipo:"recuerdo",icono:"🫡",titulo:"Reporte recibido",dibujo:"🫡",pie:"Agente Adi",texto:"Me avisas cuando llegas a tu casa, cuando vas a cenar y hasta cuando se te acaba la pila (con foto de prueba y todo 😂). Reporte recibido, agente 🫡 Me gusta saber que estás bien."},
   18:{tipo:"vale",icono:"🎟️",titulo:"Vale especial",que:"Una llamada",letra:"Sin juego y sin ruido. Solo tú y yo platicando 📞 (Prometo no ponerme tan nervioso.)"},
   19:{tipo:"recuerdo",icono:"🌍",titulo:"Idiomas",dibujo:"🌍",pie:"Trilingüe, señorita",texto:"Olá, ciao bella, how bilingual... Ya se me acabaron los idiomas. Pero el español me alcanza para decirte que eres de mis personas favoritas 😌"},
-  20:{tipo:"mision",icono:"🕵️",titulo:"Misión del agente",codigo:"EXPEDIENTE 020",texto:"Agente Adi: su misión de hoy es mandarle a Micha una foto de lo que está viendo ahorita mismo.\n\nSin trampa 👀\nReporte: por WhatsApp 🫡"},
+  20:{tipo:"mision",icono:"🕵️",titulo:"Misión del agente",codigo:"EXPEDIENTE 020",texto:"Agente Adi: su misión de hoy es mandarle a Micha la canción que más está escuchando estos días.\n\nSin pena 🎶\nReporte: por WhatsApp 🫡"},
   21:{tipo:"vale",icono:"🎟️",titulo:"Vale mañanero",que:"Un “buenos días” con audio",letra:"Cuando tú lo pidas. Hasta a las 6 de la mañana ☀️"},
   22:{tipo:"recuerdo",icono:"👑",titulo:"Las mascotas",dibujo:"👑",pie:"Combinados",texto:"Cuando les pusiste a tus mascotas la misma corona y los mismos lentes de corazón que las mías... ¿creíste que no me iba a dar cuenta? 😏"},
   23:{tipo:"lista",icono:"🗒️",titulo:"Cosas que quiero hacer contigo algún día",subtitulo:"Sin fecha todavía, pero anotadas:",items:[
@@ -271,7 +290,7 @@ var PUERTAS = {
     "Que me enseñes las palabras que me faltan",
     "Ver juntos un capítulo de El Mentalista",
     "Cobrar ese abrazo pendiente"]},
-  24:{tipo:"final",icono:"🎄",titulo:"Feliz Nochebuena",audio:"audios/puerta24.mp3",parrafos:[
+  24:{tipo:"final",icono:"🎄",titulo:"Feliz Nochebuena",parrafos:[
     "Llegaste a la última puerta 🎄 Gracias por abrir una cada día (o por hacer trampa, ya sé que eres capaz 😏).",
     "¿Te acuerdas de esta foto?"],
     foto:true,
@@ -408,6 +427,12 @@ function abrir(n){
     case "carta":
       h += ps(p.parrafos) + '<div class="pregunta">' + esc(p.pregunta) + '</div>' + ps(p.cierre) + '<div class="firma">' + esc(p.firma) + '</div>';
       break;
+    case "preguntas":
+      h += '<p>' + esc(p.intro) + '</p><div class="tarjeta" id="tarjeta"><div class="cuenta" id="cuenta"></div><div class="texto-preg" id="texto-preg"></div></div><div class="botones"><button type="button" class="op" id="ant">Anterior</button><button type="button" class="op prim" id="sig">Siguiente</button></div><div class="fin-preg" id="fin-preg">' + esc(p.cierre) + '</div>';
+      break;
+    case "nota":
+      h += ps(p.parrafos) + '<div class="firma">' + esc(p.firma) + '</div>';
+      break;
     case "recuerdo":
       h += '<div class="polaroid"><div class="dibujo" aria-hidden="true">' + p.dibujo + '</div><div class="pie-foto">' + esc(p.pie) + '</div></div><p>' + esc(p.texto) + '</p>';
       break;
@@ -434,10 +459,10 @@ function abrir(n){
       h += reproductor(p.audio) + '<div class="audio-respaldo" style="display:none"><p>' + esc(p.respaldo) + '</p><div class="firma">— Micha</div></div>';
       break;
     case "cancion":
-      h += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + p.video + '?rel=0&playsinline=1" title="Canción" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>' + esc(p.texto) + '</p>';
+      h += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + p.video + '?rel=0&playsinline=1" title="Canción" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>' + esc(p.texto) + '</p><p class="chiquito" style="text-align:center">¿No carga? <a href="https://youtu.be/' + p.video + '" target="_blank" rel="noopener" style="color:#9C2C3A;font-weight:700">Ábrela en YouTube</a></p>';
       break;
     case "final":
-      h += ps(p.parrafos) + (p.foto && PULSERA.indexOf("data:")===0 ? '<div class="polaroid" style="transform:rotate(1.5deg)"><img src="' + PULSERA + '" alt="La pulsera con la A y el corazón"><div class="pie-foto">Para ti</div></div>' : '') + ps(p.cierre) + '<div class="firma">' + esc(p.firma) + '</div>' + '<div class="audio-extra" style="display:none"><p class="chiquito" style="margin-top:14px">Y una cosa más, en audio:</p>' + reproductor(p.audio) + '</div>';
+      h += ps(p.parrafos) + (p.foto && PULSERA.indexOf("data:")===0 ? '<div class="polaroid" style="transform:rotate(1.5deg)"><img src="' + PULSERA + '" alt="La pulsera con la A y el corazón"><div class="pie-foto">Para ti</div></div>' : '') + ps(p.cierre) + '<div class="firma">' + esc(p.firma) + '</div>';
       break;
   }
   cont.innerHTML = h;
@@ -480,6 +505,22 @@ function activar(p){
       else { a.pause(); btn.textContent = "▶"; btn.setAttribute("aria-label","Reproducir"); }
     });
   });
+  // preguntas para conocernos
+  if (p.tipo === "preguntas"){
+    var k = 0, tot = p.preguntas.length;
+    var tj = document.getElementById("tarjeta"), cu = document.getElementById("cuenta"), tp = document.getElementById("texto-preg");
+    var ant = document.getElementById("ant"), sig = document.getElementById("sig"), fin = document.getElementById("fin-preg");
+    function muestra(){
+      cu.textContent = "PREGUNTA " + (k+1) + " DE " + tot;
+      tp.textContent = p.preguntas[k];
+      tj.classList.remove("cambia"); void tj.offsetWidth; tj.classList.add("cambia");
+      ant.disabled = k === 0; ant.style.opacity = k === 0 ? .45 : 1;
+      sig.textContent = k === tot-1 ? "Listo ✓" : "Siguiente";
+    }
+    ant.addEventListener("click", function(){ if (k>0){ k--; muestra(); } });
+    sig.addEventListener("click", function(){ if (k<tot-1){ k++; muestra(); } else { fin.classList.add("on"); } });
+    muestra();
+  }
   // quiz
   if (p.tipo === "quiz"){
     var puntos = 0, contestadas = 0;
